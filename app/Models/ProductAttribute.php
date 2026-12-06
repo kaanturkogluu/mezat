@@ -2,13 +2,21 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
-#[Fillable(['product_id', 'label', 'value', 'sort_order'])]
 class ProductAttribute extends Model
 {
+    /**
+     * @var list<string>
+     */
+    protected $fillable = [
+        'product_id',
+        'label',
+        'value',
+        'sort_order',
+    ];
+
     /**
      * @return array<string, string>
      */

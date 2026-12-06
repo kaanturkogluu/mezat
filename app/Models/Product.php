@@ -4,33 +4,36 @@ namespace App\Models;
 
 use App\StockStatus;
 use Database\Factories\ProductFactory;
-use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 
-#[Fillable([
-    'category_id',
-    'name',
-    'slug',
-    'code',
-    'material',
-    'dimensions',
-    'description',
-    'price',
-    'show_price',
-    'stock_status',
-    'is_featured',
-    'is_new',
-    'is_legal_collector_item',
-    'sort_order',
-])]
 class Product extends Model
 {
     /** @use HasFactory<ProductFactory> */
     use HasFactory;
+
+    /**
+     * @var list<string>
+     */
+    protected $fillable = [
+        'category_id',
+        'name',
+        'slug',
+        'code',
+        'material',
+        'dimensions',
+        'description',
+        'price',
+        'show_price',
+        'stock_status',
+        'is_featured',
+        'is_new',
+        'is_legal_collector_item',
+        'sort_order',
+    ];
 
     /**
      * @return array<string, string>

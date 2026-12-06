@@ -2,15 +2,21 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Schema;
 
-#[Fillable(['key', 'value'])]
 class Setting extends Model
 {
     private const CACHE_KEY = 'site_settings_map';
+
+    /**
+     * @var list<string>
+     */
+    protected $fillable = [
+        'key',
+        'value',
+    ];
 
     /**
      * @return array<string, ?string>
