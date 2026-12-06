@@ -1,0 +1,38 @@
+# ==========================================================================
+# amandiyim.com — Ana Site Kök .htaccess (Laravel)
+# ==========================================================================
+
+Options -Indexes -MultiViews
+
+# Nokta ile başlayan gizli dosyalara (.env, .git vb.) dış erişimi engelle
+<FilesMatch "^\.">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Deny from all
+    </IfModule>
+</FilesMatch>
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Hassas dosya ve Laravel sistem klasörlerine doğrudan erişimi engelle
+    RewriteRule ^(\.env.*|composer\.(json|lock)|package(-lock)?\.json|artisan|phpunit\.xml|vite\.config\.js|README\.md|AGENTS\.md|CLAUDE\.md)$ - [F,L,NC]
+    RewriteRule ^(app|bootstrap|config|database|resources|routes|storage|tests|vendor)(/|$) - [F,L,NC]
+
+    # Canlı sitede HTTP isteklerini HTTPS'e yönlendir (Cloudflare/proxy uyumlu)
+    RewriteCond %{HTTP_HOST} ^(www\.)?amandiyim\.com$ [NC]
+    RewriteCond %{HTTPS} !=on
+    RewriteCond %{HTTP:X-Forwarded-Proto} !https [NC]
+    RewriteRule ^ https://amandiyim.com%{REQUEST_URI} [L,R=301]
+
+    # www.amandiyim.com adresini amandiyim.com'a yönlendir
+    RewriteCond %{HTTP_HOST} ^www\.amandiyim\.com$ [NC]
+    RewriteRule ^ https://amandiyim.com%{REQUEST_URI} [L,R=301]
+
+    # Tüm istekleri sessizce public/ klasörüne yönlendir
+    RewriteCond %{REQUEST_URI} !^/public/
+    RewriteRule ^(.*)$ public/$1 [L]
+</IfModule>
