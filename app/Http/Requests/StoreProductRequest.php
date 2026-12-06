@@ -33,7 +33,7 @@ class StoreProductRequest extends FormRequest
             'is_legal_collector_item' => ['nullable', 'boolean'],
             'sort_order' => ['nullable', 'integer', 'min:0', 'max:9999'],
             'images' => ['nullable', 'array', 'max:12'],
-            'images.*' => ['image', 'mimes:jpg,jpeg,png,webp', 'max:6144'],
+            'images.*' => ['image', 'mimes:jpg,jpeg,png,webp'],
             'attr_labels' => ['nullable', 'array'],
             'attr_labels.*' => ['nullable', 'string', 'max:100'],
             'attr_values' => ['nullable', 'array'],
@@ -52,7 +52,6 @@ class StoreProductRequest extends FormRequest
             'code.required' => 'Ürün kodu zorunludur.',
             'code.unique' => 'Bu ürün kodu başka bir üründe kullanılıyor.',
             'images.*.image' => 'Yüklenen dosyalar geçerli bir görsel olmalıdır.',
-            'images.*.max' => 'Her fotoğraf en fazla 6 MB olabilir.',
         ];
     }
 }

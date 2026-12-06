@@ -24,8 +24,8 @@ class ProductImageController extends Controller
         $product = $image->product;
         $wasPrimary = $image->is_primary;
 
-        if (Storage::disk('public')->exists($image->path)) {
-            Storage::disk('public')->delete($image->path);
+        if (Storage::disk('uploads')->exists($image->path)) {
+            Storage::disk('uploads')->delete($image->path);
         }
 
         $image->delete();

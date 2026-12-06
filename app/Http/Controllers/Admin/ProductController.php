@@ -160,8 +160,8 @@ class ProductController extends Controller
         $code = $product->code;
 
         foreach ($product->images as $image) {
-            if (Storage::disk('public')->exists($image->path)) {
-                Storage::disk('public')->delete($image->path);
+            if (Storage::disk('uploads')->exists($image->path)) {
+                Storage::disk('uploads')->delete($image->path);
             }
         }
 
@@ -241,7 +241,7 @@ class ProductController extends Controller
                 continue;
             }
 
-            $path = $file->store('products', 'public');
+            $path = $file->store('products', 'uploads');
 
             $product->images()->create([
                 'path' => $path,

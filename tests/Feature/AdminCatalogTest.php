@@ -53,7 +53,7 @@ class AdminCatalogTest extends TestCase
 
     public function test_admin_can_create_edit_quick_toggle_and_delete_product_with_images(): void
     {
-        Storage::fake('public');
+        Storage::fake('uploads');
 
         $admin = User::factory()->create();
         $category = Category::factory()->create(['name' => 'Tespihler']);
@@ -84,7 +84,7 @@ class AdminCatalogTest extends TestCase
         $this->assertCount(2, $product->images);
         $this->assertCount(2, $product->attributesList);
         $this->assertTrue($product->images->first()->is_primary);
-        Storage::disk('public')->assertExists($product->images->first()->path);
+        Storage::disk('uploads')->assertExists($product->images->first()->path);
 
         // Quick toggle price visibility & stock status
         $this->actingAs($admin)->patch(route('admin.products.quick', $product), [
@@ -109,7 +109,7 @@ class AdminCatalogTest extends TestCase
 
         $firstPath = $firstImage->path;
         $this->actingAs($admin)->delete(route('admin.images.destroy', $firstImage))->assertRedirect();
-        Storage::disk('public')->assertMissing($firstPath);
+        Storage::disk('uploads')->assertMissing($firstPath);
 
         // Delete product & verify remaining image removed
         $secondPath = $secondImage->path;
@@ -117,7 +117,7 @@ class AdminCatalogTest extends TestCase
             ->assertRedirect(route('admin.products.index'));
 
         $this->assertDatabaseMissing('products', ['id' => $product->id]);
-        Storage::disk('public')->assertMissing($secondPath);
+        Storage::disk('uploads')->assertMissing($secondPath);
     }
 
     public function test_admin_can_manage_categories_and_cannot_delete_non_empty_category(): void

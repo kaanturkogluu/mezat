@@ -81,7 +81,7 @@
             <div class="upload-zone">
                 <input type="file" name="images[]" accept="image/jpeg,image/png,image/webp" multiple data-photo-input>
                 <p class="field__hint" style="margin-top:8px;">
-                    Kare (1:1) veya doğal ışıkla çekilmiş JPG / PNG / WebP fotoğraflar (en fazla 6 MB). İlk fotoğraf otomatik kapak olur.
+                    Kare (1:1) veya doğal ışıkla çekilmiş JPG / PNG / WebP fotoğraflar. İlk fotoğraf otomatik kapak olur.
                 </p>
             </div>
 

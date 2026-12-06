@@ -43,6 +43,11 @@ class ProductImage extends Model
             return $this->path;
         }
 
-        return asset('storage/'.ltrim($this->path, '/'));
+        $cleanPath = ltrim($this->path, '/');
+        if (str_starts_with($cleanPath, 'uploads/')) {
+            return asset($cleanPath);
+        }
+
+        return asset('uploads/'.$cleanPath);
     }
 }
